@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trendweave"
+version = "0.1.0"
+description = "A multimodal fashion trend analysis prototype."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.2,<3",
+    "Pillow>=10,<13",
+    "plotly>=5.24,<7",
+    "streamlit>=1.41,<2",
+]
+
+[project.optional-dependencies]
+ml = [
+    "scikit-learn>=1.5,<2",
+    "torch>=2.5",
+    "transformers>=4.45,<6",
+]
+dev = [
+    "pytest>=8.3,<9",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
