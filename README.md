@@ -36,32 +36,25 @@ Place image files under `data/raw/`. Supported file types include JPEG, PNG,
 WebP, BMP, and TIFF. The dashboard recursively counts images in that folder.
 Raw and processed data are git-ignored; do not commit downloaded datasets.
 
-The proposed [Kaggle Fashion Product Images dataset](https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-dataset/data)
-can help prototype image analysis, but check its license and metadata before use.
-Product catalogue data alone does not provide the social captions, hashtags,
-and timestamps needed for reliable temporal trend claims; those inputs will
-need a separately sourced, legally usable dataset.
+The [Kaggle Fashion Product Images Small dataset](https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small)
+is the starter catalogue for image previews and product metadata. Check its
+license and metadata before use. A product catalogue does not provide social
+captions, hashtags, or posting timestamps; those inputs need a separately
+sourced, legally usable dataset.
 
-### Download the Kaggle dataset (optional)
+### Download the small Kaggle dataset with KaggleHub
 
-The dataset is large. Keep it outside this Git project; the dashboard scans
-the configured directory recursively, including nested image folders.
-
-1. Download your Kaggle API token (`kaggle.json`) from your Kaggle account
-   settings and place it at
-   `$env:USERPROFILE\.kaggle\kaggle.json`. Keep this credential outside the
-   project and never commit it.
-2. In the activated project virtual environment, install Kaggle's CLI and
-   download/extract the dataset to a separate drive or folder:
+The project wraps the provided `kagglehub.dataset_download(...)` call. Install
+the optional downloader and run it from the project root. KaggleHub caches
+the dataset outside this repository:
 
 ```powershell
-python -m pip install kaggle
-$datasetPath = "D:\datasets\fashion-product-images"
-New-Item -ItemType Directory -Force $datasetPath | Out-Null
-kaggle datasets download -d paramaggarwal/fashion-product-images-dataset -p $datasetPath --unzip
+python -m pip install -e ".[data,dev]"
+$datasetPath = python -m trendweave.download_dataset
 ```
 
-3. Point the dashboard at that directory and run it from the project folder:
+KaggleHub downloads to its local cache and prints the resolved directory.
+Set the returned path for the dashboard:
 
 ```powershell
 $env:TRENDWEAVE_DATA_DIR = $datasetPath
@@ -70,10 +63,53 @@ streamlit run app.py
 
 The environment variable applies to the current PowerShell window. Set it
 again in a new window. The dashboard displays an error if the configured path
-does not exist, and reports the number of supported images it finds.
+does not exist, reports the number of supported images, previews up to eight
+images, and displays the first rows of `styles.csv` when present.
 
-If you prefer the Kaggle website, download and extract the archive manually,
-then set `$datasetPath` to the extracted directory before running Streamlit.
+KaggleHub may require Kaggle authentication depending on your account and the
+dataset's access settings. Do not copy the dataset into Git or commit API
+credentials.
+
+### Input data limitation
+
+This Kaggle source is a fashion product catalogue, not a collection of social
+posts. It does not provide genuine captions, hashtags, or social posting dates.
+Use it to prototype image analysis and product-metadata text alignment. For
+social trend and time-based claims, the pipeline must also ingest a
+legally-usable post manifest with an image path, caption, hashtags, and
+posting timestamp. Keep those signals distinct from the Kaggle catalogue
+metadata rather than treating product season/year as a post date.
+
+The social-post manifest loader expects a CSV with these columns:
+
+```text
+post_id,image_path,caption,hashtags,posted_at,source
+```
+
+Use an ISO 8601 timestamp, paths relative to the CSV (or absolute paths), and
+space- or comma-separated hashtags. `source` records where the post data came
+from so the report can document data provenance. The loader validates required
+fields, timestamps, and image paths before analysis.
+
+## Team implementation tracks
+
+The project is at the data-ingestion foundation. The next tracks can be
+developed on separate feature branches against the manifest contract above:
+
+1. **Multimodal features:** compute image and caption/hashtag embeddings using
+   a vision-language model; cache results and process in batches.
+2. **Clusters and trend signals:** cluster joint embeddings, calculate
+   month-over-month changes from `posted_at`, and produce evidence for each
+   trend score. Use real post dates, not Kaggle catalogue season/year fields.
+3. **Palette and business dashboard:** derive 5–8 color recommendations from
+   the clustered images, show confidence and explanations, and display
+   representative looks and trends for non-technical users.
+
+Agree on a row-level feature output keyed by `post_id` before parallel work:
+include image/text embeddings or their cache references, `posted_at`, cluster
+ID, and the evidence needed to explain scores. Merge through pull requests into
+`main`; cluster/trend and dashboard work should integrate after the input
+contract and feature output shape are agreed.
 
 ## Optional machine-learning dependencies
 
@@ -101,7 +137,9 @@ tests/                  Focused automated tests
 
 ## Current scope and next steps
 
-- [x] Runnable dashboard scaffold and local image inventory
+- [x] KaggleHub downloader for the small product-image dataset
+- [x] Local image inventory, image preview, and product metadata preview
+- [x] Validated social-post CSV input contract
 - [ ] Ingest image metadata and licensed text/time signals
 - [ ] Extract image and text embeddings with a vision-language model
 - [ ] Cluster styles and measure trends over time
