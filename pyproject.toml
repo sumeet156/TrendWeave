@@ -16,6 +16,9 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+data = [
+    "kagglehub>=0.3.12",
+]
 ml = [
     "scikit-learn>=1.5,<2",
     "torch>=2.5",
