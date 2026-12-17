@@ -1,1 +1,0 @@
-"""TrendWeave application package."""
