@@ -1,0 +1,8 @@
+rank,color_name,hex_code,confidence_score,dataset_items,rationale
+1,Black,#1A1A1A,0.82,447,Appears in 447 cleaned apparel items across top-ranked clusters.
+2,Blue,#2563EB,0.79,398,Appears in 398 cleaned apparel items across top-ranked clusters.
+3,White,#F5F5F5,0.7,338,Appears in 338 cleaned apparel items across top-ranked clusters.
+4,Grey,#6B7280,0.57,209,Appears in 209 cleaned apparel items across top-ranked clusters.
+5,Green,#16A34A,0.56,190,Appears in 190 cleaned apparel items across top-ranked clusters.
+6,Navy Blue,#1E3A8A,0.55,192,Appears in 192 cleaned apparel items across top-ranked clusters.
+7,Red,#DC2626,0.55,191,Appears in 191 cleaned apparel items across top-ranked clusters.

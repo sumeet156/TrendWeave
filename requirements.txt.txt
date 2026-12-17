@@ -1,0 +1,23 @@
+# ==============================================================================
+# TrendWeave (Style Weaver) — Dependency Specifications
+# ==============================================================================
+# Split by environment:
+#   - Group A is all you need for the GitHub repo's lightweight frontend (app/)
+#     and reading the exported CSVs/PNGs/Markdown reports.
+#   - Group B is only needed when running the full multimodal ML pipeline
+#     (notebooks/trendweave.ipynb) on Kaggle GPU or a capable workstation.
+# ==============================================================================
+
+# --- Group A: Core Data, Plotting & Frontend Dashboard (Lightweight) ---
+numpy>=1.26.0              # Array math, vector normalization, and numerical ops
+pandas>=2.1.0              # Tabular metadata, trend tables, and CSV/PKL handling
+matplotlib>=3.8.0          # Trend line charts, growth bars, and dashboard panels
+pillow>=10.0.0             # Image loading, RGB conversion, and thumbnail previews
+scikit-learn>=1.4.0        # K-Means clustering (k=12) and cosine silhouette scoring
+streamlit>=1.35.0          # Interactive web dashboard UI for app/ (non-technical view)
+
+# --- Group B: Multimodal VLM & Image Quality Pipeline (Heavy / Kaggle GPU) ---
+torch>=2.1.0               # Tensor execution and CUDA GPU acceleration for CLIP
+transformers>=4.40.0       # Loads Hugging Face 'openai/clip-vit-base-patch32'
+tqdm>=4.66.0               # Progress bars across batch embedding extraction
+opencv-python-headless>=4.9.0  # Grayscale conversion and Laplacian blur variance check

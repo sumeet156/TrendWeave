@@ -1,0 +1,3 @@
+metric_name,value,details
+Palette Color Match (%),85.7,"6/7 top colors matched across 54 train vs 18 held-out windows: ['Black', 'Blue', 'White', 'Grey', 'Red', 'Navy Blue']"
+Cosine Silhouette Score,0.1807,Cosine clustering quality across 12 clusters on 2853 fused CLIP embeddings

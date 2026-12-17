@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Secrets & environment files
+.env
+.env.*
+
+# Large datasets & binary artifacts (keep on Kaggle)
+fashion-dataset/
+data/
+*.npy
+*.pkl
+*.pickle
+*.zip
+*.tar.gz
+
+# Jupyter / Kaggle
+.ipynb_checkpoints/
+.virtual_documents/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
