@@ -1,0 +1,37 @@
+﻿{
+    "project":  "TrendWeave",
+    "policy":  "Only sources with verified reuse permission may be approved.",
+    "sources":  [
+                    {
+                        "source_id":  "fashion_product_images_small",
+                        "source_name":  "Fashion Product Images (Small)",
+                        "publisher":  "Param Aggarwal",
+                        "source_url":  "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
+                        "dataset_version":  "1",
+                        "local_records":  44446,
+                        "license_name":  "Unverified - MIT text not independently confirmed",
+                        "license_url":  "",
+                        "permission_status":  "unknown",
+                        "collection_method":  "KaggleHub download",
+                        "personal_data_removed":  "NOT VERIFIED",
+                        "personal_data_screening":  "Zero email and phone pattern matches in scanned text fields; manual review pending",
+                        "attribution_required":  "Verify original terms",
+                        "notes":  "Original fashion catalogue dataset."
+                    },
+                    {
+                        "source_id":  "fashion_product_images_cleaned",
+                        "source_name":  "Teammate cleaned Fashion Product Images dataset",
+                        "publisher":  "Project teammate",
+                        "source_url":  "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
+                        "derived_from":  "fashion_product_images_small",
+                        "record_count":  "NOT CONFIRMED",
+                        "license_name":  "Subject to original source terms",
+                        "permission_status":  "unknown",
+                        "collection_method":  "Cleaning and preprocessing",
+                        "transformations":  "Awaiting teammate confirmation",
+                        "personal_data_removed":  "NOT VERIFIED",
+                        "attribution_required":  "Verify original terms",
+                        "notes":  "Derived from the original Fashion Product Images dataset. Actual cleaning transformations and record count require teammate confirmation."
+                    }
+                ]
+}

@@ -1,0 +1,33 @@
+TRENDWEAVE DATA GOVERNANCE AUDIT
+================================================
+Dataset: clustered_subset_metadata.csv
+Rows: 2853
+Columns: 15
+
+1. SCHEMA AND QUALITY
+Missing required columns: None
+Duplicate IDs: 0
+Missing productDisplayName: 0
+Missing timestamp: 0
+Missing cluster: 0
+Invalid timestamps: 0
+
+2. PERSONAL-DATA PATTERN SCREENING
+Text fields scanned: ['productDisplayName', 'clean_name', 'vlm_text']
+Possible email matches: 0
+Possible phone matches: 0
+Candidate matches are not confirmed personal data.
+Manual review is required; this scan cannot guarantee complete PII detection.
+
+3. SOURCE REGISTRY REVIEW
+Registered sources: 2
+- fashion_product_images_small: permission_status=unknown
+  ACTION: Verify reuse permission before approval.
+- fashion_product_images_cleaned: permission_status=unknown
+  ACTION: Verify reuse permission before approval.
+
+4. AUDIT CONCLUSION
+Data quality checks are preliminary screening results.
+This script does not establish legal permission or certify privacy.
+Sources with unknown permission must remain unapproved.
+Review source identity, terms, attribution and personal-data handling.
